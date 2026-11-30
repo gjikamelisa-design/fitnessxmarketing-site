@@ -1,0 +1,695 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'How to Win Back Old Personal Training Clients With a Simple Follow-Up Sequence';
+const metaTitle = 'Personal Trainer Client Follow-Up: Win Back Old Clients';
+const description = 'Win back old personal training clients with one short follow-up sequence: what to say, when to ask why, and how to log every check-in.';
+const canonical = '/posts/win-back-old-personal-training-clients/';
+const pageUrl = `https://fitnessxmarketing.com${canonical}`;
+const articleId = `${pageUrl}#article`;
+const publishedTime = '2026-11-30T12:00:00.000Z';
+const imageBase = '/posts/win-back-old-personal-training-clients/images';
+const heroImagePath = `${imageBase}/past-client-follow-up-sequence.png`;
+const heroImage = `https://fitnessxmarketing.com${heroImagePath}`;
+const heroImageAlt = 'Flowchart of a past-client follow-up sequence. You send one offer. A yes gets the booking details. A no gets a question about why, then a request to reach out later. No reply gets one more message. Every outcome is logged with the date and time, what they said and the next check-in date.';
+const heroImageCaption = 'Every reply ends in the log, and the next check-in date starts the next round.';
+const ext = { target: '_blank', rel: 'noopener noreferrer' };
+
+const faqs = [
+  {
+    q: 'How long should I wait before contacting former clients?',
+    a: "Wait about one to three months after their last session. By then, the reason they left may have changed. They'll also still remember training with you. If you know why someone left, reach out when that reason changes.",
+  },
+  {
+    q: 'What should I text a client who stopped training with me?',
+    a: "You are the best person to know what to text to them. Write it human to human. Think about what you'd say to this person based on the time you trained together. You know a lot about them, and you probably wonder how they're doing. Start there, then tell them about your next program.",
+  },
+  {
+    q: 'What are some good apps for personal trainers and clients?',
+    a: "You don't need a new app. There are four ways to keep the log, and most people should start with the first:",
+    list: [
+      '<strong>Software first.</strong> Use the notes and reminders in the gym or client software you already pay for, if it has them.',
+      '<strong>A ready-made tool.</strong> Add one tool on top of your software for one clear job, such as an AI receptionist.',
+      '<strong>A custom build.</strong> A specialist builds a system around how your business runs. It fits if you have your own app, a lot of your own data and the budget.',
+      '<strong>An AI workspace.</strong> Keep the log in a spreadsheet and connect Claude or ChatGPT to it. Claude has Google Sheets connectors (in beta) that edit Google files directly from the chat, and ChatGPT for Google Sheets can edit and update existing spreadsheets. Paste in a client\'s reply, and it updates their row and drafts your next message. You check both and send the message yourself. To see which route fits your business, read <a href="/posts/types-of-ai-automation-for-gyms/">how to pick the right automation</a>.',
+    ],
+  },
+  {
+    q: 'Should I offer a discount to win back a client?',
+    a: "You can, but don't lead with it. A discount can teach clients to wait for a deal. If cost was the real reason they left, a shorter or lighter option may help more.",
+  },
+];
+
+const stripTags = (s: string) => s.replace(/<[^>]+>/g, '');
+
+const related = [
+  {
+    href: '/posts/follow-up-for-trainers/',
+    kicker: 'Sales',
+    title: 'How to Follow Up With Personal Training Leads',
+    description: "A three-step follow-up system for leads who said they'd think about it.",
+    image: '/posts/follow-up-for-trainers/images/personal-training-client-follow-up-system.png',
+    imageAlt: 'Personal training client follow up system',
+    width: 1280,
+    height: 720,
+  },
+  {
+    href: '/posts/personal-trainer-marketing/',
+    kicker: 'AI for Trainers',
+    title: 'AI for Personal Trainer Marketing: What to Set Up, What to Keep',
+    description: 'Four practical AI setups for your brand, offers, content and lead follow-up, with a quick test for each.',
+    image: '/posts/personal-trainer-marketing/images/personal-trainer-marketing-ai-system.png',
+    imageAlt: 'Four AI setups for personal trainer marketing: brand files, offer plan, content repurposing, and lead follow-up',
+    width: 1200,
+    height: 630,
+  },
+];
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': articleId,
+      headline: title,
+      name: metaTitle,
+      description,
+      abstract:
+        'A five-step follow-up sequence for past personal training clients: make one direct offer, make a yes easy, ask why on a no, ask to reach out later, and log every check-in with the date, what they said and the next check-in date.',
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      inLanguage: 'en',
+      datePublished: publishedTime,
+      dateModified: publishedTime,
+      articleSection: 'Client Retention',
+      genre: 'Guide',
+      image: {
+        '@type': 'ImageObject',
+        url: heroImage,
+        width: 1400,
+        height: 1422,
+        caption: heroImageCaption,
+      },
+      author: [
+        {
+          '@type': 'Person',
+          name: 'Melisa Gjika',
+          jobTitle: 'AI operations for fitness businesses',
+          worksFor: { '@id': 'https://fitnessxmarketing.com/#organization' },
+        },
+        { '@id': 'https://fitnessxmarketing.com/#organization' },
+      ],
+      publisher: {
+        '@type': 'Organization',
+        '@id': 'https://fitnessxmarketing.com/#organization',
+        name: 'Fitness x Marketing',
+        url: 'https://fitnessxmarketing.com/',
+        logo: {
+          '@type': 'ImageObject',
+          url: 'https://fitnessxmarketing.com/fitness-x-marketing-logo.jpeg',
+        },
+      },
+      isPartOf: { '@id': 'https://fitnessxmarketing.com/#website' },
+      audience: { '@type': 'Audience', audienceType: 'Personal trainers and fitness coaches' },
+      about: [
+        { '@type': 'Thing', name: 'Personal trainer client follow-up' },
+        { '@type': 'Thing', name: 'Client reactivation' },
+        { '@type': 'Thing', name: 'Client retention' },
+      ],
+      mentions: [
+        { '@type': 'SoftwareApplication', name: 'Claude', applicationCategory: 'AI assistant', publisher: { '@type': 'Organization', name: 'Anthropic' } },
+        { '@type': 'SoftwareApplication', name: 'ChatGPT', applicationCategory: 'AI assistant', publisher: { '@type': 'Organization', name: 'OpenAI' } },
+        { '@type': 'SoftwareApplication', name: 'Google Sheets', applicationCategory: 'Spreadsheet' },
+      ],
+      keywords: [
+        'personal trainer client follow up',
+        'win back old personal training clients',
+        'client reactivation',
+        'past client follow-up sequence',
+        'personal training check-in log',
+      ],
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: {
+          '@type': 'Answer',
+          text: stripTags([f.a, ...(f.list ?? [])].join(' ')),
+        },
+      })),
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fitnessxmarketing.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Articles', item: 'https://fitnessxmarketing.com/posts/' },
+        { '@type': 'ListItem', position: 3, name: metaTitle, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={metaTitle}
+  titleTemplate={false}
+  description={description}
+  canonical={canonical}
+  type="article"
+  image={heroImage}
+  imageAlt={heroImageAlt}
+  publishedTime={publishedTime}
+  modifiedTime={publishedTime}
+  structuredData={structuredData}
+>
+  <article>
+    <header class="article-header">
+      <p class="eyebrow"><a href="/posts/">Articles</a> / Client Retention</p>
+      <h1>{title}</h1>
+    </header>
+
+    <div class="article-body">
+      <p class="lead">Following up with past clients is a fast way to fill your next program. People who already trained with you are the easiest people to offer your next program to, and most trainers never ask.</p>
+      <p>The first message is the easy part. Personal trainer client follow-up usually breaks down after it: knowing when to come back to the same person, and what to say.</p>
+      <p>Here are five steps, the messages to send, and a log that tells you both.</p>
+      <p>This sequence is for past clients. For new leads, read about <a href="/posts/follow-up-for-trainers/">following up with leads who said they'll think about it</a>. If you want the wider plan this fits into, start with <a href="/posts/personal-trainer-marketing/">personal trainer marketing</a>.</p>
+
+      <section id="why-old-clients">
+        <h2>Why Old Clients Are the Easiest Yes</h2>
+        <p>Your former clients already know how you coach and what you charge, so you don't start from zero. Most people stop for a reason that changes: a new job, a tight month, an injury that healed.</p>
+        <p>What stops most trainers is the fear of sounding desperate. A vague "just checking in" message sounds more desperate than a direct offer, because your clients have to guess what you want.</p>
+      </section>
+
+      <section id="sort-your-list">
+        <h2>Before You Send Anything, Sort Your List</h2>
+        <p>Client reactivation, re-engaging with clients who once trained with you, starts with a clean list. Each message has to fit the person, so write down four things for every name:</p>
+        <ul>
+          <li>When they stopped training with you</li>
+          <li>The real reason they left, not only the polite one they gave you</li>
+          <li>Their last program and the goal they were working toward</li>
+          <li>How you usually talked: calls, texts, DMs, or email</li>
+        </ul>
+        <p>Then take some names off. Skip anyone who:</p>
+        <ul>
+          <li>Left over a complaint you haven't fixed</li>
+          <li>Asked you not to contact them</li>
+          <li>Is going through something hard right now</li>
+          <li>Moved away, and you only coach in person</li>
+          <li>Already has a personal trainer</li>
+        </ul>
+        <p>Give the reason they left time to change. That reason also tells you when to come back and what to offer:</p>
+        <ul>
+          <li><strong>New schedule:</strong> once their routine settles. Offer a time that fits their new hours.</li>
+          <li><strong>Cost:</strong> when you have a lighter or shorter option. Lead with that, not a discount.</li>
+          <li><strong>Injury:</strong> once they're cleared to train. Offer a return-to-training block.</li>
+          <li><strong>Your coaching:</strong> only after you've fixed what didn't work. Say what changed.</li>
+        </ul>
+      </section>
+
+      <section id="sequence">
+        <h2>Your Personal Trainer Client Follow-Up Sequence, Step by Step</h2>
+        <p>Five steps: make one offer, make a yes easy, ask why on a no, ask to reach out later, and log it.</p>
+        <figure class="small-figure flowchart-figure">
+          <a class="figure-link" href={heroImagePath} {...ext}>
+            <img src={heroImagePath} alt={heroImageAlt} width="1400" height="1422" loading="lazy" decoding="async" />
+          </a>
+          <figcaption>{heroImageCaption}</figcaption>
+        </figure>
+
+        <div class="steps">
+          <section id="step-1">
+            <h3>Step 1: Say hi and make one direct offer</h3>
+            <p>Call or message, whichever way you normally talk to that person. Say hi, name your next program, say when it starts and who it suits, and ask one question.</p>
+            <div class="message">
+              <p class="message-label">Example text</p>
+              <blockquote>“Hi Sara, hope the new job has settled down. I'm starting a 6-week strength program in January, three evening sessions a week, built for people getting back into a routine. I thought of you first. Want me to save you a spot?”</blockquote>
+            </div>
+          </section>
+
+          <section id="step-2">
+            <h3>Step 2: If it's a yes, make coming back easy</h3>
+            <p>Send everything they need in one message:</p>
+            <ul>
+              <li>The start date</li>
+              <li>What's included</li>
+              <li>The price</li>
+              <li>One next step (booking)</li>
+            </ul>
+          </section>
+
+          <section id="step-3">
+            <h3>Step 3: If it's a no, ask why</h3>
+            <p>Ask one question: "No problem. Can I ask what's stopping you?" Then listen, and don't argue. If it's cost or time, you'll find approaches for both in <a href="/posts/trainer-objections/">how to handle objections as a personal trainer</a>. If it's about your coaching, write it down and fix it.</p>
+          </section>
+
+          <section id="step-4">
+            <h3>Step 4: Ask if you can reach out later</h3>
+            <p>Before you finish, ask: "Would you be open to me reaching out when the next program starts?" A yes gives you permission for the next message. Then ask when suits them, and write down their answer. Your next date comes from them, not from a guess. A no takes them off the list.</p>
+          </section>
+
+          <section id="step-5">
+            <h3>Step 5: Log every check-in</h3>
+            <p>Write down:</p>
+            <ul>
+              <li>The date and time you reached out</li>
+              <li>What they said, in their own words</li>
+              <li>When you'll reach out next</li>
+            </ul>
+            <p>The date keeps you from messaging too soon or forgetting someone. The time shows when this person tends to reply, so your next message can go out then. You build the next message from their words.</p>
+          </section>
+
+          <section id="no-reply">
+            <h3>If you don't hear back</h3>
+            <p>Send one more short message, then take them off your list. Two messages are enough.</p>
+            <div class="message">
+              <p class="message-label">Example</p>
+              <blockquote>“Hi Sara, I didn't hear back from you, so I'll take that as not right now. If that changes, you know where to find me.”</blockquote>
+            </div>
+          </section>
+        </div>
+
+        <p>Writing a personal message to 30 past clients, each with a different reason for leaving, is slow. Remembering what each one said, and writing the next message to match, is slower.</p>
+        <p>A client communication workflow in <a href="/claude-for-fitness-businesses/">Claude</a>, a saved set of instructions that drafts your client messages, takes that part off you. It holds your offers, prices, and past messages and turns a client's notes, and what they told you last time, into the next message in your voice. You edit and send each one yourself.</p>
+        <div class="message-pair">
+          <div class="message">
+            <p class="message-label">Example, generic</p>
+            <blockquote>“Hey, we miss you at the studio. Come back this month for 20% off.”</blockquote>
+          </div>
+          <div class="message message-better">
+            <p class="message-label">Example, written from the client's notes</p>
+            <blockquote>“Hi Sara, hope the new job has settled down. You stopped in May when your hours changed. My new evening group starts in January at 7 pm. Want me to save you a spot?”</blockquote>
+          </div>
+        </div>
+        <p>If you want that set up around how you already work, <a href="/claude-for-fitness-businesses/#book">book a free call</a>.</p>
+      </section>
+
+      <section id="the-log">
+        <h2>Keep the Log, and Use It</h2>
+        <p>The log is what gets your personal trainer client follow-up to a second round. Each row is one person, and the last column tells you what to do next.</p>
+        <p class="table-label"><strong>Example check-in log</strong></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Name</th>
+                <th scope="col">Last session</th>
+                <th scope="col">Why they left</th>
+                <th scope="col">Contacted</th>
+                <th scope="col">Channel</th>
+                <th scope="col">What they said</th>
+                <th scope="col">Next step</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Sara</th><td>May</td><td>New job hours</td><td>3 Dec, 6:10 pm</td><td>Text</td><td>Not now. Work's busy. Try me in January.</td><td>Message 5 Jan</td></tr>
+              <tr><th scope="row">Tom</th><td>August</td><td>Cost</td><td>3 Dec, 7:30 pm</td><td>Call</td><td>Yes, I can start next week</td><td>First session 8 Dec</td></tr>
+              <tr><th scope="row">Priya</th><td>June</td><td>Moved gyms</td><td>4 Dec, 12:15 pm</td><td>DM</td><td>No reply, second message sent</td><td>Remove from list</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="message">
+          <p class="message-label">Example, the 5 January message from Sara's row</p>
+          <blockquote>“Hi Sara, you said to try you in January once work calmed down. The evening group starts on 13 January at 7 pm. Want me to save you a spot?”</blockquote>
+        </div>
+        <p>Once a week, put every name in one status. Each status has one next action:</p>
+        <ul>
+          <li><strong>Booked:</strong> send the start details from Step 2</li>
+          <li><strong>Not now, with a date:</strong> message them on that date</li>
+          <li><strong>Not now, no date:</strong> message them when your next program starts</li>
+          <li><strong>No reply:</strong> send one more message, then take them off your list</li>
+          <li><strong>Removed:</strong> don't contact them again</li>
+        </ul>
+        <p>When you launch a program, check the log first. Everyone marked "not now" already told you they're open to hearing from you.</p>
+        <p>The column that matters most is the next step date, because a follow-up without a date doesn't happen. After a few months, the number of yeses per round shows you whether client reactivation is worth the hours you put in.</p>
+      </section>
+
+      <section id="limits">
+        <h2>What This Sequence Won't Do</h2>
+        <p>The sequence won't fix the reason someone left. If the coaching wasn't working for them, fix that first.</p>
+        <p>This isn't a discount campaign either, so skip guilt and fake deadlines. If you message many people at once, check <a href="https://www.ftc.gov/business-guidance/resources/can-spam-act-compliance-guide-business" {...ext}>the rules</a> on marketing texts and emails where you work.</p>
+      </section>
+
+      <section id="faq">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-list">
+          {faqs.map((f) => (
+            <div class="faq">
+              <h3>{f.q}</h3>
+              <p set:html={f.a} />
+              {f.list && (
+                <ul>
+                  {f.list.map((item) => <li set:html={item} />)}
+                </ul>
+              )}
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="first-message">
+        <h2>Send Your First Message Today</h2>
+        <p>Pick three names and send the first message today. Every round after the first gets easier once the log exists. If writing each message from scratch is the part you keep putting off, <a href="/claude-for-fitness-businesses/#book">book a free call</a>, and we'll look at how you handle client messages now.</p>
+      </section>
+
+      <section id="read-next">
+        <h2>Keep Reading</h2>
+        <div class="related-grid">
+          {related.map((r) => (
+            <a class="related-card" href={r.href}>
+              <img src={r.image} alt={r.imageAlt} width={r.width} height={r.height} loading="lazy" decoding="async" />
+              <span class="kicker">{r.kicker}</span>
+              <strong>{r.title}</strong>
+              <span class="related-desc">{r.description}</span>
+            </a>
+          ))}
+        </div>
+
+        <aside class="final-cta">
+          <p class="kicker">Free call</p>
+          <h2>Leads in your DMs, texts and notes? Put them in one system.</h2>
+          <p>I map how you handle leads today, then set up Claude to keep the log and draft each follow-up in your voice. You still send every message.</p>
+          <a class="button button-light" href="/claude-for-fitness-businesses/#book">Book a free call</a>
+        </aside>
+      </section>
+    </div>
+  </article>
+
+  <style>
+    article {
+      --article-width: 70ch;
+    }
+
+    .article-header {
+      border-bottom: 1px solid #dfe3e6;
+      margin-bottom: 2.5rem;
+      padding: 1.5rem 0 2.5rem;
+    }
+
+    .eyebrow,
+    .kicker {
+      color: #068f8c;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      letter-spacing: -0.04em;
+      line-height: 1.06;
+      margin: 0.8rem 0 1.3rem;
+      max-width: 22ch;
+    }
+
+    .article-body {
+      font-size: 1.06rem;
+      margin: 0 auto;
+      max-width: var(--article-width);
+    }
+
+    .lead {
+      color: #252a34;
+      font-size: 1.3rem;
+      font-weight: 560;
+      line-height: 1.55;
+    }
+
+    h2,
+    h3 {
+      line-height: 1.18;
+      scroll-margin-top: 2rem;
+    }
+
+    h2 {
+      font-size: clamp(1.9rem, 5vw, 2.75rem);
+      letter-spacing: -0.035em;
+      margin: 4.8rem 0 1.35rem;
+    }
+
+    h3 {
+      font-size: clamp(1.3rem, 3.5vw, 1.65rem);
+      letter-spacing: -0.015em;
+      margin: 0 0 0.8rem;
+    }
+
+    p,
+    li {
+      color: #3a4252;
+    }
+
+    li + li {
+      margin-top: 0.55rem;
+    }
+
+    strong {
+      color: #252a34;
+    }
+
+    a {
+      font-weight: 650;
+      text-underline-offset: 0.2rem;
+    }
+
+    figure {
+      margin: 2.5rem 0;
+    }
+
+    figure img {
+      border-radius: 12px;
+      display: block;
+      height: auto;
+      max-width: 100%;
+      width: 100%;
+    }
+
+    figcaption {
+      color: #687281;
+      font-size: 0.88rem;
+      margin-top: 0.75rem;
+      text-align: center;
+    }
+
+    .wide-figure {
+      margin-left: calc((min(900px, 100vw - 3rem) - min(70ch, 100vw - 3rem)) / -2);
+      margin-right: calc((min(900px, 100vw - 3rem) - min(70ch, 100vw - 3rem)) / -2);
+    }
+
+    /* Images line up with where bullet text starts (list indent) and keep the same inset on the right. */
+    .portrait-figure,
+    .small-figure {
+      margin-left: 40px;
+      margin-right: 40px;
+    }
+
+    .note.note-coral {
+      background: #fff1ec;
+      border-left-color: #ff6b4a;
+    }
+
+    .note.note-coral a {
+      color: #e04f2e;
+      text-decoration-color: #ff6b4a;
+    }
+
+    .article-card {
+      align-items: center;
+      border: 1px solid #dfe3e6;
+      border-radius: 16px;
+      color: #252a34;
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: 150px minmax(0, 1fr);
+      margin: 2rem 0 0;
+      padding: 0.75rem;
+      text-decoration: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .article-card:hover {
+      border-color: #08d9d6;
+      box-shadow: 0 18px 40px -28px rgba(37, 42, 52, 0.45);
+    }
+
+    .article-card img {
+      aspect-ratio: 4 / 3;
+      border-radius: 10px;
+      height: auto;
+      object-fit: cover;
+      object-position: top left;
+      width: 100%;
+    }
+
+    .article-card-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+    }
+
+    .article-card strong {
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    .note {
+      background: #eaf6f6;
+      border-left: 4px solid #08d9d6;
+      border-radius: 0 12px 12px 0;
+      margin: 2rem 0;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .steps {
+      border-bottom: 1px solid #dfe3e6;
+      margin: 2.5rem 0;
+    }
+
+    .steps > section {
+      border-top: 1px solid #dfe3e6;
+      padding: 1.75rem 0;
+    }
+
+    .steps > section > :last-child {
+      margin-bottom: 0;
+    }
+
+    .button {
+      background: #252a34;
+      border: 1px solid #252a34;
+      color: #fff;
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 0.85rem 1rem;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .final-cta {
+      background: #252a34;
+      border-radius: 16px;
+      color: #fff;
+      margin: 3.5rem 0 2rem;
+      padding: clamp(1.4rem, 4vw, 2.2rem);
+    }
+
+    .final-cta .kicker {
+      color: #08d9d6;
+      margin: 0;
+    }
+
+    .final-cta h2 {
+      color: #fff;
+      font-size: clamp(1.7rem, 4.5vw, 2.3rem);
+      margin: 0.6rem 0 1.2rem;
+    }
+
+    .final-cta p {
+      color: #dbe2e5;
+    }
+
+    .button-light {
+      background: #08d9d6;
+      border-color: #08d9d6;
+      color: #252a34;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 2rem 0; border: 1px solid #dfe3e6; border-radius: 14px; }
+    table { border-collapse: collapse; width: 100%; font-size: 0.98rem; }
+    thead th, thead td { background: #252a34; color: #fff; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; text-align: left; text-transform: uppercase; padding: 0.9rem 1.1rem; }
+    tbody th, tbody td { border-top: 1px solid #dfe3e6; padding: 0.9rem 1.1rem; text-align: left; vertical-align: top; }
+    tbody th { color: #252a34; font-weight: 700; }
+    tbody td { color: #3a4252; }
+
+    .faq-list { border-top: 1px solid #dfe3e6; margin-top: 1.5rem; }
+    .faq { border-bottom: 1px solid #dfe3e6; padding: 1.4rem 0; }
+    .faq h3 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+    .faq p { margin: 0; }
+
+    .related-grid { display: grid; gap: 1rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 1.5rem 0 0; }
+    .related-card { border: 1px solid #dfe3e6; border-radius: 16px; color: #252a34; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; text-decoration: none; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
+    .related-card:hover { border-color: #08d9d6; box-shadow: 0 18px 40px -28px rgba(37, 42, 52, 0.45); }
+    .related-card img { aspect-ratio: 16 / 10; border-radius: 10px; height: auto; object-fit: cover; object-position: top; width: 100%; }
+    .related-card .kicker { margin-top: 0.4rem; }
+    .related-card strong { font-size: 1.1rem; line-height: 1.3; }
+    .related-desc { color: #3a4252; font-size: 0.95rem; font-weight: 400; }
+
+    @media (max-width: 640px) {
+      .article-body { font-size: 1rem; }
+      .wide-figure { margin-left: 0; margin-right: 0; }
+      .button { text-align: center; width: 100%; }
+      .related-grid { grid-template-columns: 1fr; }
+      .article-card { grid-template-columns: 96px minmax(0, 1fr); }
+    }
+
+    .figure-link {
+      display: block;
+    }
+
+    /* Tall flowchart: cap the width so it keeps the same footprint as other in-article images. */
+    .flowchart-figure {
+      max-width: 520px;
+    }
+
+    .message {
+      border: 1px solid #dfe3e6;
+      border-radius: 14px;
+      margin: 1.5rem 0;
+      padding: 1.1rem 1.25rem;
+    }
+
+    .message-better {
+      border-color: #08d9d6;
+    }
+
+    .message-label {
+      color: #068f8c;
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      margin: 0 0 0.5rem;
+      text-transform: uppercase;
+    }
+
+    .message blockquote {
+      color: #252a34;
+      font-size: 1.02rem;
+      font-weight: 560;
+      line-height: 1.55;
+      margin: 0;
+    }
+
+    .message-pair {
+      display: grid;
+      gap: 1rem;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      margin: 1.5rem 0;
+    }
+
+    .message-pair .message {
+      margin: 0;
+    }
+
+    .table-label {
+      margin: 2rem 0 -1rem;
+    }
+
+    .faq ul {
+      margin: 0.75rem 0 0;
+    }
+
+    @media (max-width: 640px) {
+      .message-pair { grid-template-columns: 1fr; }
+    }
+  </style>
+</Layout>
