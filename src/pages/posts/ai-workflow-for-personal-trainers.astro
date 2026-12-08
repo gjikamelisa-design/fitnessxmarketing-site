@@ -1,0 +1,289 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = 'An AI Workflow for Personal Trainers: 4 Focused Projects and Scheduled Tasks';
+const metaTitle = 'AI Workflow for Personal Trainers: A Case Study | FxM';
+const description = 'An AI workflow for personal trainers: how one trainer uses four projects, scheduled post ideas and one follow-up list for leads.';
+const canonical = '/posts/ai-workflow-for-personal-trainers/';
+const pageUrl = `https://fitnessxmarketing.com${canonical}`;
+const publishedTime = '2026-12-08T12:00:00.000Z';
+
+const diagramSrc = '/posts/ai-workflow-for-personal-trainers/images/ai-workflow-for-personal-trainers-diagram.png';
+const diagramAlt = 'AI workflow for personal trainers: two unclear AI projects become four, for social media marketing, client work, sales and research';
+const rackSrc = '/posts/ai-workflow-for-personal-trainers/images/personal-trainer-ai-setup-before-after.png';
+const rackAlt = "Before and after of a personal trainer's AI setup: scattered dumbbells beside a rack with shelves for marketing, client work, sales and research";
+const heroImage = `https://fitnessxmarketing.com${diagramSrc}`;
+
+const videoId = 'meb8uW5AaVI';
+const videoEmbed = `https://www.youtube-nocookie.com/embed/${videoId}`;
+const videoTitle = "AI for Personal Trainers: One Trainer's 4-Project Setup (Case Study)";
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: title,
+      name: metaTitle,
+      description,
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      inLanguage: 'en',
+      datePublished: publishedTime,
+      dateModified: publishedTime,
+      articleSection: 'Case Studies',
+      genre: 'Case study',
+      image: { '@type': 'ImageObject', url: heroImage, width: 1200, height: 742 },
+      video: { '@id': `${pageUrl}#video` },
+      author: [
+        {
+          '@type': 'Person',
+          name: 'Melisa Gjika',
+          jobTitle: 'AI operations for fitness businesses',
+          worksFor: { '@id': 'https://fitnessxmarketing.com/#organization' },
+        },
+        { '@id': 'https://fitnessxmarketing.com/#organization' },
+      ],
+      publisher: {
+        '@type': 'Organization',
+        '@id': 'https://fitnessxmarketing.com/#organization',
+        name: 'Fitness x Marketing',
+        url: 'https://fitnessxmarketing.com/',
+        logo: { '@type': 'ImageObject', url: 'https://fitnessxmarketing.com/fitness-x-marketing-logo.jpeg' },
+      },
+      isPartOf: { '@id': 'https://fitnessxmarketing.com/#website' },
+      audience: { '@type': 'Audience', audienceType: 'Personal trainers and fitness business owners' },
+    },
+    {
+      '@type': 'VideoObject',
+      '@id': `${pageUrl}#video`,
+      name: videoTitle,
+      description: "AI for personal trainers: one trainer's setup for social media, client work, sales follow-up, and research, with a separate project for each.",
+      thumbnailUrl: `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`,
+      uploadDate: '2026-12-08T07:00:21-08:00',
+      duration: 'PT2M42S',
+      embedUrl: videoEmbed,
+      url: `https://www.youtube.com/watch?v=${videoId}`,
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fitnessxmarketing.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Articles', item: 'https://fitnessxmarketing.com/posts/' },
+        { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={metaTitle}
+  titleTemplate={false}
+  description={description}
+  canonical={canonical}
+  type="article"
+  publishedTime={publishedTime}
+  image={heroImage}
+  imageAlt={diagramAlt}
+  structuredData={structuredData}
+>
+  <article>
+    <header class="article-header">
+      <p class="eyebrow"><a href="/posts/">Articles</a> / Case Study</p>
+      <h1>{title}</h1>
+    </header>
+
+    <div class="article-body">
+      <p class="lead">A lot of people use AI the same way: open it, type a request, get an answer. If you don't start a session, nothing happens. That's not the only way it can work. If you're still working out <a href="/posts/ai-for-personal-trainers-top-uses-cases-tasks/">where AI fits</a>, know that it can also run a task on a schedule while you're busy with clients.</p>
+      <p>AI also needs your business details to agree. When your files give different answers about your own offer, AI repeats the mix-up.</p>
+      <p>This personal trainer had both problems. Now one project prepares a list of post ideas every week on a schedule, without the trainer starting a session. Another keeps one list of the people to follow up with and what to do next.</p>
+      <p>Behind both is a setup of 4 AI projects, one for each job the fitness coach repeats every week.</p>
+
+      <div class="video">
+        <iframe src={videoEmbed} title={videoTitle} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+      </div>
+
+      <section id="starting-point">
+        <h2>Where the Personal Trainer Started</h2>
+        <p>The trainer had two AI projects without clear jobs. Details about the business sat in different files, and some of those files disagreed about the offer, how clients sign up, and what to say.</p>
+        <p><strong>Missing or conflicting details can cost you leads and time.</strong></p>
+        <p>AI can fill in blanks with guesses. If it doesn't know how a client signs up, what your offer includes, or what your cancellation rule is, it can make one up.</p>
+        <p>And when two files disagree, it uses one answer today and the other next week. Here is what that looks like:</p>
+        <ul>
+          <li>A social media post promises something your offer doesn't include.</li>
+          <li>A lead gets sent to a sign-up step that no longer exists, and you lose them.</li>
+          <li>A client expects a cancellation rule you never agreed to.</li>
+        </ul>
+        <p>You spend time checking and rewriting what AI drafts, because you can't trust it.</p>
+        <p>Two tasks depended on the trainer.</p>
+        <p>Planning posts only happened when the trainer started a session. A scheduled task runs the work at a set time, so it's ready before you sit down.</p>
+        <p>Conversations with leads were spread across different messaging apps.</p>
+      </section>
+
+      <section id="before-after">
+        <h2>Before and After</h2>
+        <p>Here is what changed in the trainer's day-to-day work.</p>
+        <figure>
+          <a href={diagramSrc}><img src={diagramSrc} alt={diagramAlt} width="1200" height="742" loading="lazy" decoding="async" /></a>
+          <figcaption>The AI workflow for this personal trainer: four projects, each with one job and one output.</figcaption>
+        </figure>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th scope="col">What we changed</th><th scope="col">Before</th><th scope="col">After</th></tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">AI projects</th><td>2, unclear jobs</td><td>4 clear jobs</td></tr>
+              <tr><th scope="row">Business information</th><td>Scattered files</td><td>Shared per project</td></tr>
+              <tr><th scope="row">Business rules</th><td>Conflicting files</td><td>Differences listed</td></tr>
+              <tr><th scope="row">Planning posts</th><td>Trainer starts</td><td>Scheduled weekly list</td></tr>
+              <tr><th scope="row">Following up</th><td>Several apps</td><td>One list</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="approach">
+        <h2>How We Approached It</h2>
+        <p>We started with the four jobs the trainer repeats each week:</p>
+        <ul>
+          <li>Social media marketing</li>
+          <li>Client work</li>
+          <li>Sales</li>
+          <li>Research</li>
+        </ul>
+        <p>Each job got its own <a href="/claude-for-fitness-businesses/">AI project on Claude</a>. We connected each project to the files it needed as well as tools, and wrote clear instructions for it.</p>
+        <p>Next, we checked the business details for anything that did not agree. Then we set up the scheduled weekly post ideas and the follow-up list.</p>
+      </section>
+
+      <section id="workflow">
+        <h2>The AI Workflow We Set Up</h2>
+        <p>The trainer reviews what the marketing, client work, sales and research projects produce.</p>
+        <figure>
+          <a href={rackSrc}><img src={rackSrc} alt={rackAlt} width="1200" height="810" loading="lazy" decoding="async" /></a>
+          <figcaption>Organizing AI for personal training work: marketing, client work, sales and research each have their own project.</figcaption>
+        </figure>
+
+        <h3>Four projects, one per job</h3>
+        <p>Each project holds the details it needs about the trainer's services, business rules, and writing style. It connects to the right folder on the trainer's computer and has step-by-step instructions for its main jobs.</p>
+        <p>The trainer asks a project for help with one task, such as planning posts, and checks the result.</p>
+
+        <h3>A list of instructions that did not agree</h3>
+        <p>Different files gave different answers about what clients receive, how they sign up and what the trainer can promise. Some also gave different advice on how to write.</p>
+        <p>AI listed these differences for the trainer to check and correct. A project can only follow the rules it is given, so the trainer decides which version is right.</p>
+
+        <h3><span class="workflow-label">AI workflow 1:</span> Social media marketing: post ideas every week</h3>
+        <p>A scheduled task prepares a list of post ideas every week. It runs on its own at a set time, so the trainer doesn't have to open a session or remember to ask. The list draws on the details already in the project about the trainer's business and writing style.</p>
+        <p>The trainer picks an idea and can use the same project to help turn it into a post. They choose what to create and check the work before publishing.</p>
+        <p>Lots of posts still go unpublished because they’re AI slop, but with ideas in place, the trainer can send a voice note on what they want changed.</p>
+
+        <a class="article-card" href="/posts/personal-trainer-marketing/">
+          <img src="/posts/personal-trainer-marketing/images/personal-trainer-marketing-ai-system.png" alt="" width="112" height="63" loading="lazy" decoding="async" />
+          <span class="article-card-text">
+            <span class="kicker">Related article</span>
+            <strong>AI for Personal Trainer Marketing: What to Set Up, What to Keep</strong>
+          </span>
+        </a>
+
+        <h3><span class="workflow-label">AI workflow 2:</span> Client work: keeping each client on track</h3>
+        <p>This project covers how the trainer manages clients: programs, check-ins, intake forms, policies, and everything else that relates to them. It doesn't produce finished work.</p>
+        <p>Instead, it keeps the trainer on track and pushes the next step for each client, based on how they run the business.</p>
+        <p>Client messages and privacy data stay out of this project.</p>
+
+        <h3><span class="workflow-label">AI workflow 3:</span> Sales: one list of people to follow up with</h3>
+        <p>One list brings together conversations from different messaging apps. For each person, it shows where the conversation stands, when they last spoke, and what to do next.</p>
+        <p>This covers the tracking side of following up with <a href="/posts/follow-up-for-trainers/">personal training leads</a>. At this stage, AI organizes the follow-ups. The trainer writes and sends the replies.</p>
+
+        <h3><span class="workflow-label">AI workflow 4:</span> Research: organizing what the trainer already knows</h3>
+        <p>For professional development and to keep their services up to date, the trainer did a lot of research outside AI. This project organizes that research and uses <a href="https://exa.ai/" rel="noopener">Exa</a>, a search tool AI can run, to find new sources and improve it.</p>
+      </section>
+
+      <section id="now">
+        <h2>What the Personal Trainer Has Now</h2>
+        <p>The trainer now has a separate project for each job, post ideas to review each week, and one list of people to follow up with. The decisions and the conversations stay with the trainer.</p>
+
+        <aside class="final-cta" aria-label="Next steps">
+          <div class="cta-part">
+            <p class="kicker">Next case study</p>
+            <p class="cta-title">An AI workspace cleanup</p>
+            <a class="button button-outline" href="/posts/personal-trainer-claude-setup/">Read the case study</a>
+          </div>
+          <p class="cta-or">or</p>
+          <div class="cta-part">
+            <p class="kicker">Book a call</p>
+            <p>Your post ideas could be ready before you sit down. Your follow-ups could sit in one list. Book a free call to see how that could work in your business.</p>
+            <a class="button button-light" href="/claude-for-fitness-businesses/#book">Book a free call</a>
+          </div>
+        </aside>
+
+        <div class="video">
+          <iframe src={videoEmbed} title={`Watch again: ${videoTitle}`} loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <style>
+    .article-header { border-bottom: 1px solid #dfe3e6; margin-bottom: 2.5rem; padding: 1.5rem 0 2.5rem; }
+    .eyebrow, .kicker { color: #068f8c; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .eyebrow a { color: inherit; text-decoration: none; }
+    h1 { font-size: clamp(2.35rem, 6.8vw, 4.65rem); letter-spacing: -0.045em; line-height: 1.02; margin: 0.8rem 0 1.3rem; max-width: 18ch; }
+    .article-body { font-size: 1.06rem; margin: 0 auto; max-width: 70ch; }
+    .lead { color: #252a34; font-size: 1.3rem; font-weight: 560; line-height: 1.55; }
+    h2, h3 { line-height: 1.18; scroll-margin-top: 2rem; }
+    h2 { font-size: clamp(1.9rem, 5vw, 2.75rem); letter-spacing: -0.035em; margin: 4.8rem 0 1.35rem; }
+    h3 { font-size: clamp(1.3rem, 3.5vw, 1.65rem); letter-spacing: -0.015em; margin: 2.8rem 0 0.8rem; }
+    p, li { color: #3a4252; }
+    li + li { margin-top: 0.55rem; }
+    strong { color: #252a34; }
+    a { font-weight: 650; text-underline-offset: 0.2rem; }
+
+    .workflow-label { color: #068f8c; display: block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.14em; margin-bottom: 0.4rem; text-transform: uppercase; }
+
+    figure { margin: 2.25rem auto; max-width: 560px; }
+    figure img { border: 1px solid #dfe3e6; border-radius: 12px; display: block; height: auto; width: 100%; }
+    figcaption { color: #687281; font-size: 0.88rem; margin-top: 0.75rem; text-align: center; }
+
+    .video { aspect-ratio: 16 / 9; margin: 2.5rem 0; }
+    .video iframe { border: 0; border-radius: 14px; display: block; height: 100%; width: 100%; }
+
+    .table-wrap { border: 1px solid #dfe3e6; border-radius: 14px; margin: 2rem 0; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.98rem; width: 100%; }
+    thead th { background: #252a34; color: #fff; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; padding: 0.9rem 1.1rem; text-align: left; text-transform: uppercase; }
+    tbody th, tbody td { border-top: 1px solid #dfe3e6; padding: 0.9rem 1.1rem; text-align: left; vertical-align: top; }
+    tbody th { color: #252a34; font-weight: 700; }
+    tbody td { color: #3a4252; }
+    tbody td:last-child { background: #f5fbfb; color: #252a34; font-weight: 650; }
+
+    .article-card { align-items: center; border: 1px solid #dfe3e6; border-radius: 12px; color: #252a34; display: grid; gap: 0.9rem; grid-template-columns: 112px minmax(0, 1fr); margin: 2rem 0; padding: 0.5rem 0.75rem 0.5rem 0.5rem; text-decoration: none; }
+    .article-card:hover { border-color: #08d9d6; }
+    .article-card img { aspect-ratio: 16 / 9; border-radius: 8px; height: auto; object-fit: cover; width: 100%; }
+    .article-card-text { display: flex; flex-direction: column; }
+    .article-card .kicker { font-size: 0.65rem; }
+    .article-card strong { font-size: 0.95rem; line-height: 1.3; }
+
+    .final-cta { align-items: stretch; background: #252a34; border-radius: 16px; display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.25fr); margin: 3.5rem 0 2rem; padding: clamp(1.4rem, 4vw, 2.2rem); }
+    .cta-part { align-items: flex-start; display: flex; flex-direction: column; }
+    .cta-part p { color: #dbe2e5; margin: 0 0 1.1rem; }
+    .cta-part .kicker { color: #08d9d6; margin-bottom: 0.6rem; }
+    .cta-part .cta-title { color: #fff; font-size: 1.5rem; font-weight: 800; line-height: 1.2; }
+    .cta-part .button { margin-top: auto; }
+    .cta-or { align-self: center; color: #9aa4b0; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; margin: 0; text-transform: uppercase; }
+    .button { border: 1px solid #08d9d6; display: inline-block; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.08em; padding: 0.85rem 1rem; text-decoration: none; text-transform: uppercase; }
+    .button-light { background: #08d9d6; color: #252a34; }
+    .button-outline { color: #fff; }
+
+    @media (max-width: 640px) {
+      .article-body { font-size: 1rem; }
+      table { font-size: 0.85rem; }
+      thead th, tbody th, tbody td { letter-spacing: normal; padding: 0.7rem 0.6rem; }
+      .article-card { grid-template-columns: 88px minmax(0, 1fr); }
+      .final-cta { grid-template-columns: 1fr; }
+      .cta-or { justify-self: center; }
+      .button { text-align: center; width: 100%; }
+    }
+  </style>
+</Layout>
