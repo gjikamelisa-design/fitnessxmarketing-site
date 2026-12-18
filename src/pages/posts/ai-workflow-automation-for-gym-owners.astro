@@ -1,0 +1,360 @@
+---
+import Layout from '../../layouts/Layout.astro';
+
+const title = '4 AI Workflow Automations Gym Owners Should Run Besides Their Software';
+const metaTitle = 'AI Workflow Automation for Small Gyms: 4 Workflows to Run | FxM';
+const description = '4 AI workflow automations gym owners run besides their software. What each one uses, what it does, and what you still review before anything goes out.';
+const canonical = '/posts/ai-workflow-automation-for-gym-owners/';
+const pageUrl = `https://fitnessxmarketing.com${canonical}`;
+const publishedTime = '2026-12-18T12:00:00.000Z';
+
+const base = '/posts/ai-workflow-automation-for-gym-owners/images';
+const ruleSrc = `${base}/rules-trigger-and-action.png`;
+const ruleAlt = 'Three rules your gym software runs: a class booking triggers a confirmation, a new list signup triggers a welcome email, a failed card triggers a retry.';
+const noEventSrc = `${base}/rule-cannot-act-without-event.png`;
+const noEventAlt = 'A class booking triggers a confirmation, but a member who stops coming triggers nothing, so no action follows.';
+const aiSrc = `${base}/ai-workflow-reads-record-drafts-note.png`;
+const aiAlt = "An AI workflow reads one member's record, three visits a week then ten days away, spots that she always booked Tuesday evening, drafts a note that mentions that class, and you edit and send it.";
+const toolsSrc = `${base}/ai-works-where-your-tools-meet.png`;
+const toolsAlt = 'Calendar, spreadsheets and email tool hold your data. AI connects them, does the routine work such as reports, dashboards, alerts and follow-up tasks, and you check it on your phone.';
+const heroImage = `https://fitnessxmarketing.com${aiSrc}`;
+
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      '@id': `${pageUrl}#article`,
+      headline: title,
+      name: metaTitle,
+      description,
+      url: pageUrl,
+      mainEntityOfPage: pageUrl,
+      inLanguage: 'en',
+      datePublished: publishedTime,
+      dateModified: publishedTime,
+      articleSection: 'AI for Gyms',
+      image: { '@type': 'ImageObject', url: heroImage, width: 1200, height: 949 },
+      author: [
+        {
+          '@type': 'Person',
+          name: 'Melisa Gjika',
+          jobTitle: 'AI operations for fitness businesses',
+          worksFor: { '@id': 'https://fitnessxmarketing.com/#organization' },
+        },
+        { '@id': 'https://fitnessxmarketing.com/#organization' },
+      ],
+      publisher: {
+        '@type': 'Organization',
+        '@id': 'https://fitnessxmarketing.com/#organization',
+        name: 'Fitness x Marketing',
+        url: 'https://fitnessxmarketing.com/',
+        logo: { '@type': 'ImageObject', url: 'https://fitnessxmarketing.com/fitness-x-marketing-logo.jpeg' },
+      },
+      isPartOf: { '@id': 'https://fitnessxmarketing.com/#website' },
+      audience: { '@type': 'Audience', audienceType: 'Gym and studio owners' },
+    },
+    {
+      '@type': 'FAQPage',
+      '@id': `${pageUrl}#faq`,
+      mainEntity: [
+        {
+          '@type': 'Question',
+          name: 'Should you add an AI workflow in everything around your business?',
+          acceptedAnswer: {
+            '@type': 'Answer',
+            text: "Not really. Check what you already pay for before you add anything. Some booking and member software now includes AI features. If one of your tools already has the feature, start there. For sure, they've got a better infrastructure than any AI workflow you can build.",
+          },
+        },
+      ],
+    },
+    {
+      '@type': 'BreadcrumbList',
+      '@id': `${pageUrl}#breadcrumb`,
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://fitnessxmarketing.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Articles', item: 'https://fitnessxmarketing.com/posts/' },
+        { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+      ],
+    },
+  ],
+};
+---
+
+<Layout
+  title={metaTitle}
+  titleTemplate={false}
+  description={description}
+  canonical={canonical}
+  type="article"
+  publishedTime={publishedTime}
+  image={heroImage}
+  imageAlt={aiAlt}
+  structuredData={structuredData}
+>
+  <article>
+    <header class="article-header">
+      <p class="eyebrow"><a href="/posts/">Articles</a> / AI for Gyms</p>
+      <h1>{title}</h1>
+    </header>
+
+    <div class="article-body">
+      <p class="lead">You already hold data that shows who might leave, like a member who missed three classes or a lead who asked about prices and got no reply. You just don't have time to check it.</p>
+      <p>AI can help here. AI workflow automation for small businesses can spot those signals and draft the first move much faster than you could by hand.</p>
+      <p>The four workflows below are built for small studios and gyms. Each takes a job you do by hand, like chasing leads or retyping follow-ups, and drafts it for you. If you coach one-on-one, start with <a href="/posts/ai-for-personal-trainers-top-uses-cases-tasks/">AI for personal trainers</a>.</p>
+
+      <section id="where-automation-stops">
+        <h2>What Automation Already Does, and Where It Stops</h2>
+        <p>Your scheduling tool, your email marketing tool, and your gym management software already run on rules. Someone books a class, and a confirmation goes out. Someone joins your list, and a welcome email goes out. A card fails, and the system retries it.</p>
+        <p>Each one is a rule someone set up in advance: when this happens (the trigger), do that (the action). The tool is programmed to do exactly that, and nothing else.</p>
+        <figure>
+          <a href={ruleSrc}><img src={ruleSrc} alt={ruleAlt} width="1200" height="739" loading="lazy" decoding="async" /></a>
+          <figcaption>A rule is one trigger and one action.</figcaption>
+        </figure>
+        <p>So a rule only reacts to something that happens. It cannot notice something that does not. A member who stops coming triggers nothing, because nothing happened. A rule also sends the same message to everyone.</p>
+        <figure>
+          <a href={noEventSrc}><img src={noEventSrc} alt={noEventAlt} width="1200" height="667" loading="lazy" decoding="async" /></a>
+          <figcaption>A rule needs an event. A member who stops coming is not one.</figcaption>
+        </figure>
+        <p>AI on its own can analyse a lot of information at once and write for you. An AI workflow picks up where the rules stop. It connects different data points, such as your attendance sheet and your inbox. It reads your records and spots what changed or what is missing, based on rules you set.</p>
+        <p>Then it helps you fix it before you have to ask, by drafting what you would write yourself. You read it, edit it, and send it. That is the difference between the rules you have and AI for small business automation.</p>
+        <p>Example: a rule sends "We miss you" to every member on day 14. But this is static, and it doesn't change if something changes. That email is sent out every 14. An AI workflow, on the other hand, sees that one member came three times a week and has been away for ten days. It notices she always booked the Tuesday evening class. It drafts a note that mentions that class.</p>
+        <figure>
+          <a href={aiSrc}><img src={aiSrc} alt={aiAlt} width="1200" height="949" loading="lazy" decoding="async" /></a>
+          <figcaption>What an AI workflow does with one member's record.</figcaption>
+        </figure>
+
+        <aside class="qa" aria-label="Question and answer">
+          <p class="qa-q"><span class="qa-mark">Q</span> Should you add an AI workflow in everything around your business?</p>
+          <p class="qa-a"><span class="qa-mark">A</span> Not really. Check what you already pay for before you add anything. Some booking and member software now includes AI features. If one of your tools already has the feature, start there. For sure, they've got a better infrastructure than any AI workflow you can build.</p>
+        </aside>
+      </section>
+
+      <section id="pick-the-first-workflow">
+        <h2>Pick the First Workflow Before You Pick the Tool</h2>
+        <p>The simplest way to get started faster with AI is to choose the task first and the tool second. Write down what you do every day: take attendance, answer Instagram messages about prices, log new sign-ups, send the timetable.</p>
+        <p>Then mark each task. Is it routine, with the same steps every time? Or does it need you there? Run each routine task through three questions:</p>
+        <ul>
+          <li>Does it come up every week?</li>
+          <li>Does the data sit somewhere AI can read it, such as a sheet, a record of who scanned in, or an inbox?</li>
+          <li>Can you check the result where you already work? For most gyms, that is a phone.</li>
+        </ul>
+        <p>Do not expect the check to take a minute. At first it takes longer. Set it up so the draft is waiting on your phone when you have time to read it.</p>
+        <p>A yes to all three makes a good first workflow. Some tasks stay with you whatever the tool: refunds, cancellations, injuries, and complaints.</p>
+        <p>Most small gyms run three or four tools, such as software and an app. Whether or not you have either, you most likely have a calendar, a way to track who comes, an email tool, and a phone. Those are the main tools your AI works with. The best place for AI workflow automation for small business is where those tools meet, because that is where you still move data by hand.</p>
+        <p>The payoff is simple. You stop copying information between tools by hand, and the output gets better because it draws on data you already have.</p>
+        <figure>
+          <a href={toolsSrc}><img src={toolsSrc} alt={toolsAlt} width="1200" height="887" loading="lazy" decoding="async" /></a>
+          <figcaption>AI connects the tools you already use. You check what comes out.</figcaption>
+        </figure>
+      </section>
+
+      <section id="four-workflows">
+        <h2>AI workflow automation for small business: 4 Workflows for Studios and Gyms</h2>
+        <p>AI works best when you connect your tools. It does the clicking and copy-pasting for you. For routine work that needs no judgment, it can pull things together, summarise them, and help you understand the key points.</p>
+        <p>Think of it as a ready-set gym machine that helps not only isolate the muscle but also protect form, as opposed to free weights. Each of the four workflows below is one of those jobs. The table shows what each one uses, what it produces, and what you still check.</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">AI workflow automations for gyms</th>
+                <th scope="col">Flag who stopped coming</th>
+                <th scope="col">Best offers and upsell timing</th>
+                <th scope="col">Follow up with interested people</th>
+                <th scope="col">Welcome new members</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><th scope="row">Helps with</th><td>Keeping members</td><td>Earning more per member</td><td>Winning new members</td><td>Keeping new members</td></tr>
+              <tr><th scope="row">Data it uses</th><td>Attendance sheet or door-access log</td><td>Attendance, purchases, payments</td><td>DMs, emails, calls, walk-ins</td><td>Your sign-up list</td></tr>
+              <tr><th scope="row">AI produces</th><td>A short list and drafted messages</td><td>A regular summary and drafted offers</td><td>A follow-up list and drafted replies</td><td>A welcome sequence</td></tr>
+              <tr><th scope="row">You review</th><td>Every message</td><td>The numbers and every message</td><td>Every message</td><td>Every message, once</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3 id="flag-members-who-stopped-coming">1. Flag members who stopped coming, then follow up</h3>
+        <p>Members often leave quietly. In the <a href="https://athletechnews.com/gyms-face-2-high-risk-windows-for-cancellations-hfa-retention-data/" rel="noopener">Health &amp; Fitness Association's 2026 Global Retention Report</a>, led by retention researcher Paul Bedford, <strong>members who visited at least twice a week stayed a median of 21.9 months</strong>.</p>
+        <p>About 2 in 3 members averaged fewer than 0.8 visits a week in their first 12 weeks, and they lasted a median of 11.4 months. The HFA does not claim attendance causes retention, but it says it is worth watching.</p>
+        <p>Your attendance data shows it first. It sits in your door-access log (the record of who scanned in), a sign-in sheet or a spreadsheet.</p>
+        <p>Connect AI to wherever you keep it. Each week it flags who is at risk of leaving, or each month if you run a smaller gym. It looks for anyone away for longer than their usual gap. Then it drafts a short message in your voice, as an email and as a text.</p>
+        <p>Then track what happens. Add a column: did they reply? Did they book? <strong>After a few weeks, AI shows which wording and which channel brought the most people back</strong>. You review every message before it goes. You also decide who not to message, such as someone who is injured or on holiday.</p>
+        <aside class="copy-note" aria-label="Steps you can copy">
+          <p class="copy-note-title">In steps:</p>
+          <ol>
+            <li>Pull your attendance for the last 8 to 12 weeks from your door-access log or sign-in sheet, and put it in one sheet.</li>
+            <li>Open Claude and upload the sheet.</li>
+            <li>Tell Claude: "I want to run this automation. Help me make it work for my business." Then tell it what kind of gym you run and how many members you have.</li>
+            <li>Answer the questions Claude asks. It will want to know how many days away counts as a gap, how you sound when you message members, and whether you use email or text.</li>
+            <li>Ask for the list of members who have gone quiet, with a drafted message for each.</li>
+            <li>Read every message. Take out anyone who is injured or on holiday. Send the rest yourself.</li>
+            <li>Add a column for who replied, and run it again next week.</li>
+          </ol>
+        </aside>
+        <aside class="soft-note">
+          <p><strong>A quick note on what we mean by AI.</strong></p>
+          <p>It is a large language model, or LLM: a tool such as ChatGPT or Claude. It has learned from a huge amount of text, so it can read your data, summarise it and write in your voice. On its own, it only answers when you ask. Connected to your sheets, inbox and calendar, it can run a routine for you. It can also get things wrong, which is why you review every message.</p>
+        </aside>
+
+        <h3 id="best-offers-and-upsell-timing">2. Find your best-performing offers and the right time to upsell</h3>
+        <p>You sell more than a membership or a space in your gym, or dumbbells or equipment, or rent out a place for people to train. You may also sell personal training, classes, workshops or merch.</p>
+        <p>Most owners cannot say which one earns the most from each member, <strong>or, and this might be even more important,</strong> when a member is ready to buy the next thing.</p>
+        <p>Now it's pretty fixable. You can get all your attendance data in one sheet. For each member, note:</p>
+        <ul>
+          <li>The join date</li>
+          <li>The classes they attend</li>
+          <li>What they buy</li>
+          <li>What they have paid you in total, taken from wherever you collect payment</li>
+        </ul>
+        <p>Connect AI to the sheet and have it review the data regularly, once a month or once a quarter, depending on how many members you have. It shows which offer earns the most per member, which classes your best-paying members go to, and how long after joining people usually buy personal training. That tells you when to offer it.</p>
+        <p>Then AI drafts the message for members who have reached that point. You check the numbers against your own records, and you send every message. A small studio gives you hints, not proof. Treat a pattern as a reason to test.</p>
+        <aside class="copy-note" aria-label="Steps you can copy">
+          <p class="copy-note-title">In steps:</p>
+          <ol>
+            <li>Put one row per member in a sheet, with four columns: join date, the classes they attend, what they buy, and what they have paid you in total.</li>
+            <li>Open Claude and upload the sheet.</li>
+            <li>Tell Claude: "I want to run this automation. Help me make it work for my business." Then tell it what you sell and roughly how many members you have.</li>
+            <li>Ask which offer earns the most per member, which classes your best-paying members go to, and how long after joining people usually buy personal training.</li>
+            <li>Check the numbers against your own records. In a small studio, they are hints, not proof.</li>
+            <li>Ask for a drafted message for the members who have reached that point. Read it, edit it, and send it yourself.</li>
+            <li>Treat each pattern as a reason to test. Run it again next month, or next quarter if you have a larger gym.</li>
+          </ol>
+        </aside>
+
+        <h3 id="follow-up-with-interested-people">3. Follow up with everyone who shows interest</h3>
+        <p>People find you through Instagram messages, email, phone calls, and by walking in. Each one lives in a different place. Some live only in your receptionist's memory.</p>
+        <p>Tell AI what to capture each time someone shows interest: how they reached you, what they asked, and the date. AI adds it to a sheet, or to the tool you already use. You can even record a voice note, and AI adds it for you.</p>
+        <p>Then link every tool people reach you through, such as your inbox and your messages. AI keeps the list for you, so you and your receptionist do not have to type it. Anything that cannot be linked, like a walk-in, takes a one-line note.</p>
+        <p>Each morning, AI can tell you who is due a reply or a follow-up, such as someone who came for a trial class and has not booked. Then it drafts the message. Each month, it shows which route brings the people who actually join. That tells you where to spend your time.</p>
+        <p>As someone who has worked in marketing and sales, I can tell you that nothing gets you a deal like replying to a lead ASAP, regardless of their other objections. Speed matters.</p>
+        <p>Aim to reply within minutes, with a maximum wait of 15 minutes.</p>
+        <p>Do not fully automate your replies. You shouldn't. A drafted reply waiting on your phone makes a fast answer easier. If the draft is garbage, you will know what to say and how to put it into human language. If someone goes quiet, AI reminds you to <a href="/posts/follow-up-for-trainers/">follow up</a>, for example, the next day and again three days later. You send every message.</p>
+        <aside class="copy-note" aria-label="Steps you can copy">
+          <p class="copy-note-title">In steps:</p>
+          <ol>
+            <li>Start one sheet with three columns: how they reached you, what they asked, and the date.</li>
+            <li>Add every lead you can find from Instagram messages, email and calls. Add walk-ins with a one-line note.</li>
+            <li>Open Claude and upload the sheet.</li>
+            <li>Tell Claude: "I want to run this automation. Help me make it work for my business." Then tell it how people reach you and who answers them.</li>
+            <li>Ask each morning for a list of who is due a reply or a follow-up, such as someone who came for a trial class and has not booked, with a drafted reply for each.</li>
+            <li>Read each draft on your phone, edit it and send it yourself. Aim to reply within minutes, and never wait more than 15.</li>
+            <li>For anyone who goes quiet, ask for a reminder the next day and again three days later. Once a month, ask which route brings the people who actually join.</li>
+          </ol>
+        </aside>
+
+        <h3 id="welcome-new-members">4. Welcome new members, then keep everyone in the loop</h3>
+        <p>A new member knows what they signed up for. They often do not know the rest. Many see a personal trainer on the floor and have no idea what personal training costs. A message informs them, so you skip the awkward, very salesy "are you interested?" conversation.</p>
+        <p>Write the sequence once. It doesn't have to be salesy. You're just informing them. And you can send at a date where they've onboarded successfully and have been activated, so they have been spending time at your gym. This is just an example:</p>
+        <ul>
+          <li>Day 1: welcome, plus the weekly class timetable by text.</li>
+          <li>Day 3: how was your first class?</li>
+          <li>Day 7: your personal training menu with prices, as an FYI.</li>
+          <li>Day 14: a check-in, then a review request.</li>
+        </ul>
+        <p>Same goes for your class schedule. It can be ignored just as easily as your "put your equipment in place" sign. When was the last time you sent it to a very active member, or to one who asks about your classes by message or at your desk?</p>
+        <p>I'd guess you're a unicorn if you have a process in place for that. Although it makes sense, <strong>you</strong> should be the one reminding them of your classes rather than waiting for busy, distracted people to ask you again.</p>
+        <p>You can send it as a short message once or twice. Just send your class schedule as an image, such as a picture or a graphic, and/or add a line about what a class is and how to join. For smaller gyms, you can even share a few highlights from the week.</p>
+        <p>Don't forget to note who replied or booked, so you can see who is interested in what. You guessed it: AI can help here too.</p>
+        <aside class="copy-note" aria-label="Steps you can copy">
+          <p class="copy-note-title">In steps:</p>
+          <ol>
+            <li>Export your sign-up list into one sheet, with each member's name and join date.</li>
+            <li>Open Claude and upload the sheet.</li>
+            <li>Tell Claude: "I want to run this automation. Help me make it work for my business." Then tell it what you sell and how you talk to your members.</li>
+            <li>Ask it to draft the sequence once. For example: day 1 a welcome and the weekly class timetable, day 3 "how was your first class?", day 7 your personal training menu with prices, and day 14 a check-in and a review request.</li>
+            <li>Read every message once. Change anything that does not sound like you, then approve the sequence.</li>
+            <li>Each week, ask Claude who is due the next message based on join dates. Send it yourself.</li>
+            <li>Add a column for who replied or booked.</li>
+          </ol>
+        </aside>
+      </section>
+
+      <section id="run-your-gym-better">
+        <h2>Run Your Gym Better</h2>
+        <p>These are a few ideas for what AI can do in your business. It takes the routine work: the copying, the pasting, and the clicking between tools. It also reads your data at a scale that is hard to do by hand.</p>
+        <p>You may not want to use all of this. You may not want to send AI-written emails at all. That is fine (and something I stand by, too). AI can still give you an overview of what is happening in your business, and show you where to improve, based on your own data.</p>
+        <p>It can also give you hours back. Think of the time you spend clicking around, hunting for documents, copy-pasting, or going over the same things with your staff again and again.</p>
+        <p>Approve anything that will be sent to a client, and anything about money, health, or a complaint. Good AI workflow automation for small business takes the repetitive work. Your name stays on what goes out.</p>
+        <p>All four workflows start in the same place. Your data sits in different places: a sheet, an inbox, a payment tool. None of it knows your offers or how you talk. That is why AI needs your offers and examples of how you write before it drafts anything.</p>
+
+        <div class="case-grid">
+          <a class="case-card" href="/posts/personal-trainer-claude-setup/">
+            <img src="/posts/personal-trainer-claude-setup/images/weekly-plan-hub.png" alt="A weekly plan for a personal trainer with the top 3 priorities and tasks tagged by area" width="1400" height="830" loading="lazy" decoding="async" />
+            <span class="case-card-text">
+              <span class="kicker">Case study</span>
+              <strong>10 Hours a Week Back: A Client's AI Workspace Cleanup</strong>
+              <span class="related-desc">How one trainer went from 14 Claude projects to 10 and got 10+ hours back every week.</span>
+            </span>
+          </a>
+          <a class="case-card" href="/posts/ai-workflow-for-personal-trainers/">
+            <img src="/posts/ai-workflow-for-personal-trainers/images/ai-workflow-for-personal-trainers-diagram.png" alt="AI workflow for personal trainers: two unclear AI projects become four, for social media marketing, client work, sales and research" width="1200" height="742" loading="lazy" decoding="async" />
+            <span class="case-card-text">
+              <span class="kicker">Case study</span>
+              <strong>An AI Workflow for Personal Trainers: 4 Focused Projects and Scheduled Tasks</strong>
+              <span class="related-desc">How one trainer uses four AI projects, scheduled post ideas and one follow-up list for leads.</span>
+            </span>
+          </a>
+        </div>
+      </section>
+    </div>
+  </article>
+
+  <style>
+    .article-header { border-bottom: 1px solid #dfe3e6; margin-bottom: 2.5rem; padding: 1.5rem 0 2.5rem; }
+    .eyebrow, .kicker { color: #068f8c; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+    .eyebrow a { color: inherit; text-decoration: none; }
+    h1 { font-size: clamp(2.1rem, 5vw, 3.4rem); letter-spacing: -0.04em; line-height: 1.06; margin: 0.8rem 0 1.3rem; max-width: 22ch; }
+    .article-body { font-size: 1.06rem; margin: 0 auto; max-width: 70ch; }
+    .lead { color: #252a34; font-size: 1.3rem; font-weight: 560; line-height: 1.55; }
+    h2, h3 { line-height: 1.18; scroll-margin-top: 2rem; }
+    h2 { font-size: clamp(1.9rem, 5vw, 2.75rem); letter-spacing: -0.035em; margin: 4.8rem 0 1.35rem; }
+    h3 { font-size: clamp(1.3rem, 3.5vw, 1.65rem); letter-spacing: -0.015em; margin: 2.8rem 0 0.8rem; }
+    p, li { color: #3a4252; }
+    li + li { margin-top: 0.55rem; }
+    strong { color: #252a34; }
+    a { font-weight: 650; text-underline-offset: 0.2rem; }
+
+    figure { margin: 2.25rem auto; max-width: 560px; }
+    figure img { border: 1px solid #dfe3e6; border-radius: 12px; display: block; height: auto; width: 100%; }
+    figcaption { color: #687281; font-size: 0.88rem; margin-top: 0.75rem; text-align: center; }
+
+    .qa { background: #f5fbfb; border-left: 4px solid #08d9d6; border-radius: 0 14px 14px 0; margin: 2.5rem 0; padding: 1.4rem 1.5rem; }
+    .qa p { margin: 0; }
+    .qa-q { color: #252a34; font-size: 1.15rem; font-weight: 800; line-height: 1.35; }
+    .qa-a { margin-top: 0.9rem !important; }
+    .qa-mark { color: #068f8c; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; margin-right: 0.5rem; }
+
+    .copy-note { background: #ffeee8; border: 1px solid #fbd3c7; border-radius: 14px; margin: 2rem 0; padding: 1.3rem 1.5rem 1.4rem; }
+    .copy-note-title { color: #b03a1e; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.14em; margin: 0 0 0.8rem; text-transform: uppercase; }
+    .copy-note ol { margin: 0; padding-left: 1.3rem; }
+    .copy-note li { user-select: text; }
+
+    .soft-note { background: #f4f6f7; border-radius: 12px; margin: 2rem 0; padding: 1.1rem 1.4rem; }
+    .soft-note p { font-size: 0.97rem; margin: 0; }
+    .soft-note p + p { margin-top: 0.5rem; }
+
+    .table-wrap { border: 1px solid #dfe3e6; border-radius: 14px; margin: 2rem 0; overflow-x: auto; }
+    table { border-collapse: collapse; font-size: 0.98rem; min-width: 640px; width: 100%; }
+    thead th { background: #252a34; color: #fff; font-size: 0.75rem; font-weight: 800; letter-spacing: 0.12em; padding: 0.9rem 1.1rem; text-align: left; text-transform: uppercase; vertical-align: bottom; }
+    tbody th, tbody td { border-top: 1px solid #dfe3e6; padding: 0.9rem 1.1rem; text-align: left; vertical-align: top; }
+    tbody th { color: #252a34; font-weight: 700; }
+    tbody td { color: #3a4252; }
+
+    .case-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(2, minmax(0, 1fr)); margin: 2.5rem 0 1rem; }
+    .case-card { border: 1px solid #dfe3e6; border-radius: 14px; color: #252a34; display: flex; flex-direction: column; overflow: hidden; text-decoration: none; }
+    .case-card:hover { border-color: #08d9d6; }
+    .case-card img { aspect-ratio: 16 / 10; border-bottom: 1px solid #dfe3e6; display: block; height: auto; object-fit: cover; width: 100%; }
+    .case-card-text { display: flex; flex-direction: column; gap: 0.35rem; padding: 1.1rem 1.2rem 1.3rem; }
+    .case-card .kicker { font-size: 0.7rem; }
+    .case-card strong { font-size: 1.1rem; line-height: 1.3; }
+    .related-desc { color: #687281; font-size: 0.92rem; font-weight: 400; line-height: 1.45; }
+
+    @media (max-width: 640px) {
+      .article-body { font-size: 1rem; }
+      table { font-size: 0.85rem; }
+      thead th, tbody th, tbody td { letter-spacing: normal; padding: 0.7rem 0.6rem; }
+      .qa, .copy-note { padding: 1.1rem 1.1rem 1.2rem; }
+      .case-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</Layout>
